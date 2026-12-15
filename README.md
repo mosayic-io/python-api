@@ -100,10 +100,10 @@ Interactive docs are served at `/docs` (disabled when `APP_ENV=production`).
 
 ### Installation
 
-1. Copy environment variables:
+1. Rename the example environment files (never copy them: a project has a `.env` and no `.env.example`):
    ```bash
-   cp .env.example .env
-   cp supabase/.env.example supabase/.env
+   mv .env.example .env
+   mv supabase/.env.example supabase/.env
    ```
 
 2. Start local Supabase — database and auth:

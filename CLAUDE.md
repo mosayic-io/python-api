@@ -404,10 +404,10 @@ path to production.
 
 ## Secrets
 
-- `.env` is gitignored; `.env.example` is committed with every key blank. A new
-  secret is a typed field on `Settings`, a real value in `.env`, a blank line in
-  `.env.example`, and — for production — the same name in the project's Secret
-  Manager plus the `--update-secrets` line in `gcp-deploy.yaml`. Never
+- `.env` is gitignored and is the only env file: the template's `.env.example`
+  is renamed to `.env` when a project is set up, so never recreate, restore or
+  ask for one. A new secret is a typed field on `Settings`, a real value in
+  `.env`, and — for production — the same name in the project's Secret Manager plus the `--update-secrets` line in `gcp-deploy.yaml`. Never
   `os.environ` directly, never a key in a commit.
 - Third-party API keys (AI providers, email, payments) live HERE, never in the
   mobile app: the phone calls this API, this API calls the provider.
